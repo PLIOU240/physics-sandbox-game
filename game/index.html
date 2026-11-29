@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topple Town — Physics Sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🧱</span>
+    <div>
+      <h1>Topple Town</h1>
+      <p class="tagline">Build it up. Knock it down. Build it better.</p>
+    </div>
+  </div>
+  <nav class="challenges" aria-label="Challenges">
+    <button data-challenge="crown" class="tab active">👑 Crown Topple</button>
+    <button data-challenge="bridge" class="tab">🌉 Bridge Run</button>
+    <button data-challenge="free" class="tab">🏰 Free Play</button>
+  </nav>
+  <div class="hud">
+    <span id="score" class="score">Score 0</span>
+    <span id="stars" class="stars" aria-label="Stars earned"></span>
+    <span id="goal" class="goal">🎯 Knock the crown off the pedestal</span>
+    <span id="ammo" class="ammo">Cannonballs: ●●●</span>
+  </div>
+  <div class="actions">
+    <button id="btn-roll" class="hidden">🚗 Roll the cart</button>
+    <button id="btn-pause">⏸ Pause</button>
+    <button id="btn-sound">🔊 Sound on</button>
+    <button id="btn-reset">↺ Reset</button>
+    <button id="btn-clear">🧹 Clear</button>
+  </div>
+</header>
+<main class="play">
+  <aside class="toolbar" aria-label="Tools">
+    <h2>Tools</h2>
+    <button data-tool="grab" class="tool active">✋ Grab <kbd>1</kbd></button>
+    <button data-tool="box" class="tool">📦 Box <kbd>2</kbd></button>
+    <button data-tool="plank" class="tool">🪵 Plank <kbd>3</kbd></button>
+    <button data-tool="ball" class="tool">🔴 Ball <kbd>4</kbd></button>
+    <button data-tool="bomb" class="tool">💣 Bomb <kbd>5</kbd></button>
+    <button data-tool="cannon" class="tool">💥 Cannon <kbd>6</kbd></button>
+    <button data-tool="pin" class="tool">📌 Pin <kbd>7</kbd></button>
+    <button data-tool="erase" class="tool">🧽 Erase <kbd>8</kbd></button>
+    <h2>Material</h2>
+    <div class="materials">
+      <button data-material="wood" class="mat active" style="--swatch:#b07a3e">Wood</button>
+      <button data-material="stone" class="mat" style="--swatch:#8d939c">Stone</button>
+      <button data-material="metal" class="mat" style="--swatch:#6f7f92">Metal</button>
+      <button data-material="glass" class="mat" style="--swatch:#bfe3ea">Glass</button>
+    </div>
+    <p class="keys">Keys: 1–8 tools · Space fire / roll · R reset · P pause · M sound</p>
+  </aside>
+  <div class="stage">
+    <canvas id="game" width="1280" height="800" aria-label="Topple Town physics sandbox: build with boxes and planks, then knock it all down"></canvas>
+    <div id="message" class="message" role="status"></div>
+    <div id="win-overlay" class="win hidden">
+      <h2 id="win-title">Cleared!</h2>
+      <div id="win-stars" class="win-stars">★★★</div>
+      <p id="win-score"></p>
+      <button id="btn-again">Play it again</button>
+    </div>
+  </div>
+</main>
+<footer class="hintbar">
+  <span id="hint">Drag any piece to pull it, fling it, or hold it up.</span>
+</footer>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module">
+  import { bootGame } from './src/game.js';
+  bootGame();
+</script>
+</body>
+</html>

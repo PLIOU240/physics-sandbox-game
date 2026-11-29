@@ -1,0 +1,115 @@
+/* Topple Town: chunky, toy-like chrome around the canvas. The game itself is
+   drawn on the canvas; this stylesheet only lays out the toolbar, the HUD and
+   the win banner, all offline system fonts and colours. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #2b3a4a;
+  color: #f2f5f7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+}
+button { font-family: inherit; cursor: pointer; }
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 8px 16px;
+  background: #22303d;
+  border-bottom: 3px solid #16222c;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 34px; }
+.brand h1 { margin: 0; font-size: 26px; letter-spacing: 0.5px; color: #ffd94d; }
+.tagline { margin: 0; font-size: 12px; color: #b8c7d2; }
+.challenges { display: flex; gap: 6px; }
+.tab {
+  border: 2px solid #3d556b; background: #2f4254; color: #dfe8ef;
+  padding: 7px 12px; border-radius: 999px; font-size: 14px; font-weight: 700;
+}
+.tab.active { background: #ffd94d; border-color: #ffd94d; color: #3a2c00; }
+.hud { display: flex; align-items: center; gap: 14px; margin-left: auto; font-size: 15px; }
+.score { font-weight: 800; font-size: 17px; }
+.stars { color: #ffd94d; font-size: 19px; letter-spacing: 2px; }
+.goal { color: #cfe3b8; }
+.ammo { color: #ffd9a8; font-weight: 700; }
+.actions { display: flex; gap: 6px; }
+.actions button, .win button {
+  border: 2px solid #3d556b; background: #33465a; color: #eef3f6;
+  padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 700;
+}
+.actions button:hover, .win button:hover { background: #41586e; }
+#btn-roll { background: #2e7d32; border-color: #2e7d32; }
+
+.play { flex: 1; display: flex; min-height: 0; }
+.toolbar {
+  width: 168px; flex: none;
+  background: #22303d; border-right: 3px solid #16222c;
+  padding: 12px 10px; display: flex; flex-direction: column; gap: 6px;
+  overflow-y: auto;
+}
+.toolbar h2 { margin: 8px 2px 2px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #9fb2c1; }
+.tool {
+  display: flex; justify-content: space-between; align-items: center;
+  border: 2px solid #3d556b; background: #2f4254; color: #eef3f6;
+  padding: 9px 10px; border-radius: 10px; font-size: 15px; font-weight: 700; text-align: left;
+}
+.tool.active { background: #ffd94d; border-color: #ffd94d; color: #3a2c00; }
+.tool kbd {
+  font-family: inherit; font-size: 11px; background: rgba(0,0,0,0.18);
+  border-radius: 5px; padding: 2px 6px;
+}
+.materials { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mat {
+  border: 2px solid #3d556b; background: #2f4254; color: #eef3f6;
+  padding: 8px 6px; border-radius: 8px; font-size: 13px; font-weight: 700;
+}
+.mat::before {
+  content: ""; display: inline-block; width: 12px; height: 12px;
+  border-radius: 3px; background: var(--swatch); margin-right: 6px;
+  vertical-align: -1px; border: 1px solid rgba(0,0,0,0.35);
+}
+.mat.active { border-color: #ffd94d; box-shadow: 0 0 0 2px #ffd94d inset; }
+.keys { font-size: 12px; color: #9fb2c1; line-height: 1.5; margin: 10px 2px 0; }
+
+.stage { flex: 1; min-width: 0; position: relative; display: flex; align-items: center; justify-content: center; background: #16222c; }
+#game {
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  aspect-ratio: 1280 / 800;
+  display: block; touch-action: none; cursor: crosshair;
+  border-radius: 6px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+.message {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  background: rgba(20,32,42,0.88); color: #ffe9a8;
+  padding: 8px 16px; border-radius: 999px; font-size: 15px; font-weight: 700;
+  pointer-events: none; max-width: 80%; text-align: center;
+}
+.message:empty { display: none; }
+.win {
+  position: absolute; inset: 0; margin: auto;
+  width: min(420px, 80%); height: fit-content;
+  background: rgba(34,48,61,0.96);
+  border: 3px solid #ffd94d; border-radius: 16px;
+  text-align: center; padding: 26px 20px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+.win h2 { margin: 0 0 6px; color: #ffd94d; font-size: 28px; }
+.win-stars { font-size: 34px; color: #ffd94d; letter-spacing: 4px; }
+.win p { color: #dfe8ef; font-size: 16px; }
+.win button { font-size: 16px; padding: 10px 22px; }
+
+.hintbar {
+  padding: 9px 16px; background: #22303d; border-top: 3px solid #16222c;
+  font-size: 14px; color: #c8d6e0; text-align: center;
+}
